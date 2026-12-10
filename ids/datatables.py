@@ -231,7 +231,7 @@ class Dictionaries(Contributions):
             .outerjoin(IdsLanguage.family)\
             .options(
                 contains_eager(Dictionary.language),
-                joinedload(Dictionary.language, IdsLanguage.family))
+                joinedload(Dictionary.language.of_type(IdsLanguage), IdsLanguage.family))
         for roleid, alias in self.roles.items():
             q.join(alias, alias.ord == roleid)
         return q.distinct()

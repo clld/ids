@@ -35,7 +35,10 @@ EDITORS = collections.OrderedDict([
 def main(args):
 
     # path of datasets
-    internal_repo = Path('.').resolve().parent / 'ids-internal'
+    if args.assume_yes:
+        internal_repo = Path('ids-internal')
+    else:
+        internal_repo = Path('.').resolve().parent / 'ids-internal'
 
     assert args.glottolog, 'The --glottolog option is required!'
     assert args.concepticon, 'The --concepticon option is required!'
