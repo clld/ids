@@ -222,7 +222,7 @@ def main(args):
         c = data['Contributor'].get(sid)
         if not c:
             c = data.add(common.Contributor, sid, id=sid, name=name, address=address)
-        common.Editor(dataset=dataset, contributor=c, ord=i + 1)
+        DBSession.add(common.Editor(dataset=dataset, contributor=c, ord=i + 1))
 
     for c in ids_datasets[0]["chapters.csv"]:
         data.add(models.Chapter, c['ID'], id=c['ID'], name=c['Description'])
@@ -298,6 +298,7 @@ def main(args):
                         language=language,
                         contribution_pk=data['Dictionary'][lg_id],
                         parameter_pk=data['Entry'][entry_id])
+                    DBSession.add(vs)
                     synsets[id_] = None
 
                 word = e['Form']
@@ -313,6 +314,7 @@ def main(args):
                         comment=e['Comment'],
                         org_value=e['Value'],
                         valueset=vs)
+                    DBSession.add(v)
                     if e['AlternativeValues'] and len(e['AlternativeValues']) > 0:
                         avs = ['' if v is None else v.strip() for v in e['AlternativeValues']]
                         words[word].append((v, ';'.join(avs)))
