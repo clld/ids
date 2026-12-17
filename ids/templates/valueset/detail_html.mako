@@ -24,7 +24,7 @@
       <td>${h.link(request, value.word, class_='charissil')}</td>
       % if value.word.alt_name:
         % for i, r in enumerate(value.word.alt_name.split(', ')):
-          % if value.word.counterparts[i].valueset.parameter.id == ctx.parameter.id:
+          % if (len(value.word.counterparts) <= i) or value.word.counterparts[i].valueset.parameter.id == ctx.parameter.id:
             % for r_ in r.split(';'):
               <td class="charissil">${r_ or ''}</td>
             % endfor
