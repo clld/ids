@@ -5,6 +5,7 @@ import pytest
     "method,path",
     [
         ('get_html', '/'),
+        ('get_html', '/units/843-1356'),
         ('get_html', '/contributions'),
         ('get_html', '/contributions/500'),
         ('get_html', '/contributions.geojson'),

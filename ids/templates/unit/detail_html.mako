@@ -22,7 +22,7 @@
     <tbody>
       % for i, an in enumerate(ctx.alt_name.split(', ')):
         <tr>
-        % if len(ctx.alt_name.split(', ')) > 1:
+        % if len(ctx.alt_name.split(', ')) > 1 and i < len(ctx.counterparts):
           <td>${h.link(request, ctx.counterparts[i].valueset.parameter)}</td>
         % endif
         % for an_ in an.split(';'):
